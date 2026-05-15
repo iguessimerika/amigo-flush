@@ -1,3 +1,4 @@
+import random
 
 class Scorecard:
     def __init__(self):
@@ -49,10 +50,27 @@ class Scorecard:
     
     
 def get_top_categories():
-    return ["ones", "twos", "threes", "fours", "fives", "sixes"]
+    """A dictionary of the top categories with a x coordinate as the value"""
+    return {
+        "ones": 109,
+        "twos": 99,
+        "threes": 110,
+        "fours": 105,
+        "fives": 98,
+        "sixes": 100
+    }
 
 def get_bottom_categories():
-    return ["three_kind", "four_kind", "full_house", "small_street", "large_street", "amigo_flush", "chance"]
+    """A dictionary of the bottom categories with a x coordinate as the value"""
+    return {
+        "three_kind": 94,
+        "four_kind": 99,
+        "full_house": 101,
+        "small_street": 95,
+        "large_street": 96,
+        "amigo_flush": 113,
+        "chance": 111
+    }
 
 def get_scorecard_dict():
     return {

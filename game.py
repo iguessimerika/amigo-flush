@@ -1,4 +1,4 @@
-import pygame, menu, player, scorecard, random
+import pygame, menu, player, scorecard, random, cup
 
 class Game:
     def __init__(self):
@@ -29,8 +29,13 @@ class Game:
         
         # game board
         self.background = pygame.transform.scale(pygame.image.load("board.jpg"), (1242, 712))
+        self.cup = cup.Cup()
 
         self.running = True
+        
+        self.dice_images = {i: pygame.image.load(f"dice/dice_{i}.png").convert_alpha() for i in range(1, 7)}
+        for i in self.dice_images:
+            self.dice_images[i] = pygame.transform.scale(self.dice_images[i], (60, 60))
         
     def draw(self):
         """Draws the menu or game based on the state of the game"""
@@ -144,12 +149,10 @@ class Game:
         self.window.blit(self.background, (0, 0))
 
         self.draw_text("Kniffel", 200, 20, self.title_font)
-
-        text_x = 110
         
         curr_player = self.players[self.current_player_index]
 
-        self.draw_text(f"Aktueller Spieler: {curr_player.get_name()}", text_x, 80)
+        self.draw_text(f"Aktueller Spieler: {curr_player.get_name()}", 110, 80)
         
         # draw the scoreboard
         cat_names = scorecard.get_scoreboard_names()
@@ -158,19 +161,18 @@ class Game:
         y = 111
         
         for cat in top_cats:
-            self.draw_text(cat_names[cat], text_x, y)
+            self.draw_text(cat_names[cat], top_cats[cat], y)
             y += 38
             
         y += 80
         
         for cat in bottom_cats:
-            name = cat_names[cat]
-            
-            if cat == "amigo_flush" or cat == "chance":
-                self.draw_text(name, text_x, y)
-            else:
-                self.draw_text(name, 90, y)
+            self.draw_text(cat_names[cat], bottom_cats[cat], y)
             y += 38
+            
+        dice = self.cup.get_dice()
+        for die in dice:
+            die.draw(self.window, self.dice_images)
 
     
     def draw(self):
