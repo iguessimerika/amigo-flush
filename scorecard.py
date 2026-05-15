@@ -70,3 +70,20 @@ def get_scorecard_dict():
         "amigo_flush": 0,
         "chance": 0
     }
+    
+def get_scoreboard_names():
+    return {
+        "ones": "Einser",
+        "twos": "Zweier",
+        "threes": "Dreier",
+        "fours": "Vierer",
+        "fives": "Fünfer",
+        "sixes": "Sechser",
+        "three_kind": "Dreierpasch",
+        "four_kind": "Viererpasch",
+        "full_house": "Full House",
+        "small_street": "Kleine Straße",
+        "large_street": "Große Straße",
+        "amigo_flush": "Kniffel",
+        "chance": "Chance"
+    }

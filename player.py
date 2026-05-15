@@ -6,8 +6,8 @@ class Player:
         self.scorecard = scorecard
         self.score = 0
         
-    def get_name():
-        pass
+    def get_name(self):
+        return self.name
     
     def play(cup):
         pass

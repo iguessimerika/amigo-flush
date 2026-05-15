@@ -39,7 +39,3 @@ class Menu:
         
     def get_player_amount(self):
         return self.player_amount
-
-    def draw_text(self, text, x, y, font, color=(255, 255, 255)):
-        text_surface = font.render(text, True, color)
-        self.window.blit(text_surface, (x, y))

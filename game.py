@@ -1,18 +1,18 @@
-import pygame, menu, player, scorecard
+import pygame, menu, player, scorecard, random
 
 class Game:
     def __init__(self):
         self.count_turns = 0
 
-        self.width = 900
-        self.height = 600
+        self.width = 1242
+        self.height = 712
         self.window = pygame.display.set_mode((self.width, self.height))
         pygame.display.set_caption("Kniffel")
 
         self.clock = pygame.time.Clock()
 
         self.title_font = pygame.font.SysFont(None, 70)
-        self.font = pygame.font.SysFont(None, 40)
+        self.font = pygame.font.SysFont(None, 30)
 
         self.menu = menu.Menu(self.window)
 
@@ -21,10 +21,14 @@ class Game:
 
         # current game state
         self.state = "menu"
+        self.start = 0
 
         # name input
         self.current_input = ""
         self.current_player_index = 0
+        
+        # game board
+        self.background = pygame.transform.scale(pygame.image.load("board.jpg"), (1242, 712))
 
         self.running = True
         
@@ -36,10 +40,13 @@ class Game:
         elif self.state == "game":
             self.draw_game()
             
-    def draw_text(self, text, x, y, font=None, color=(255, 255, 255)):
+    def draw_text(self, text, x, y, font=None, color=(0, 0, 0)):
         """Displays text"""
         if font is None:
             font = self.font
+            
+        if self.state != "game" and color == (0, 0, 0):
+            color = (255, 255, 255)
 
         text_surface = font.render(text, True, color)
         self.window.blit(text_surface, (x, y))
@@ -86,6 +93,7 @@ class Game:
                     # if all names where put in, start the game
                     if self.current_player_index >= self.menu.player_amount:
                         self.state = "game"
+                        self.set_starting_player()
 
             elif event.key == pygame.K_BACKSPACE:
                 self.current_input = self.current_input[:-1]
@@ -94,6 +102,12 @@ class Game:
                 # max name length
                 if len(self.current_input) < 15:
                     self.current_input += event.unicode
+    
+    
+    def set_starting_player(self):
+        """Picks a random player for the starting position."""
+        
+        self.current_player_index = random.randint(0, len(self.players)-1)
 
     
     def draw_name_input(self):
@@ -126,16 +140,37 @@ class Game:
     
     def draw_game(self):
         """Draws the game field."""
-        self.window.fill((20, 90, 40))
+        
+        self.window.blit(self.background, (0, 0))
 
-        self.draw_text("Kniffel-Spielfeld", 280, 50, self.title_font)
+        self.draw_text("Kniffel", 200, 20, self.title_font)
 
-        y = 150
+        text_x = 110
+        
+        curr_player = self.players[self.current_player_index]
 
-        for player in self.players:
-            self.draw_text(player.name, 100, y)
-            self.draw_text("Punkte: 0", 350, y)
-            y += 50
+        self.draw_text(f"Aktueller Spieler: {curr_player.get_name()}", text_x, 80)
+        
+        # draw the scoreboard
+        cat_names = scorecard.get_scoreboard_names()
+        top_cats = scorecard.get_top_categories()
+        bottom_cats = scorecard.get_bottom_categories()
+        y = 111
+        
+        for cat in top_cats:
+            self.draw_text(cat_names[cat], text_x, y)
+            y += 38
+            
+        y += 80
+        
+        for cat in bottom_cats:
+            name = cat_names[cat]
+            
+            if cat == "amigo_flush" or cat == "chance":
+                self.draw_text(name, text_x, y)
+            else:
+                self.draw_text(name, 90, y)
+            y += 38
 
     
     def draw(self):
@@ -155,6 +190,10 @@ class Game:
         while self.running:
             self.handle_events()
             self.draw()
+            
+            x, y = pygame.mouse.get_pos()
+
+            self.draw_text(f"x: {x}, y: {y}", 10, 10)
 
             pygame.display.flip()
             self.clock.tick(60)

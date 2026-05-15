@@ -1,4 +1,4 @@
-import pygame, os, game, player, cup, rules, scorecard, menu
+import pygame, os, game
 
 os.system("cls")
 
